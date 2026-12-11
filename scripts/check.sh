@@ -22,7 +22,8 @@ echo "== PHP unit tests"
 vendor/bin/phpunit
 
 echo "== JavaScript unit tests"
-npm run -s test:js | grep -E '^# (pass|fail)'
+# Node 22 prints "# pass 8" when the output is not a terminal, Node 23 and newer print "ℹ pass 8".
+npm run -s test:js | grep -E '^(# |ℹ )(pass|fail) '
 
 echo "== PHP and JavaScript give the same answers"
 node tests/cross-check.mjs 3000

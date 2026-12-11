@@ -1,0 +1,21 @@
+scripts/bench.sh on a Windows laptop (Intel Core Ultra 9 275HX), in Docker limited to 4 CPUs (scripts/Dockerfile.check:
+PHP 8.3.37, Node 24), local WordPress 7.2 on SQLite and PHP's built-in server. 2026-12-11, two runs
+(python scripts/see_it_run.py --bench).
+
+Run 1
+== render_block() in PHP, 2000 renders each
+ 5 slots: p50 0.192 ms  p99 0.638 ms
+20 slots: p50 0.436 ms  p99 1.140 ms
+50 slots: p50 0.828 ms  p99 1.902 ms
+== full page over HTTP, 300 requests each, one at a time
+page with the block (20 slots)  p50 24.7 ms  p95 30.7 ms  p99 32.3 ms
+page without the block          p50 24.2 ms  p95 29.2 ms  p99 30.8 ms
+
+Run 2
+== render_block() in PHP, 2000 renders each
+ 5 slots: p50 0.182 ms  p99 0.564 ms
+20 slots: p50 0.452 ms  p99 0.946 ms
+50 slots: p50 0.861 ms  p99 1.930 ms
+== full page over HTTP, 300 requests each, one at a time
+page with the block (20 slots)  p50 29.8 ms  p95 37.2 ms  p99 41.9 ms
+page without the block          p50 30.2 ms  p95 38.0 ms  p99 42.7 ms

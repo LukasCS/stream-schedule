@@ -90,7 +90,17 @@ preview endpoint renders the block. Last, it runs the built front-end script
 on the real page in jsdom, with the viewer in Asia/Manila, and checks the
 status line and the "Your time" lines.
 
-Not tested here: the editor in a real browser. This machine has no browser.
+`python scripts/see_it_run.py` (Docker, Playwright, Chrome) runs `scripts/check.sh` in `scripts/Dockerfile.check`
+(PHP 8.3, Composer, Node 24), then uses the block in the real editor in Chrome: sign in to the local WordPress,
+make a page, find "Stream Schedule" in the block inserter, type the channel name, link and two streams (one on now
+in Santiago, one tomorrow), switch the block toolbar to Preview (it says "Live now"), and publish. A visitor whose
+browser is in Asia/Manila then sees "Live now" and each stream in Manila time. 10 of 10 on 2026-12-11.
+`--bench` adds `scripts/bench.sh`.
+
+![The block in the editor with two streams and the Preview](docs/editor.png)
+
+Running it here with Node 24 found that `scripts/check.sh` failed at the JavaScript tests although all 8 passed:
+it looked for Node 22's `# pass 8` line, and Node 23 and newer print `ℹ pass 8`. The check now accepts both.
 
 ## Measured speed
 
@@ -106,6 +116,11 @@ server) on a 4-vCPU Xeon 2.10 GHz machine with 16 GB RAM:
 | Full page without the block (300 requests) | 36.1 ms | 44.0 ms |
 
 The block adds under 1 ms to a page.
+
+Run again twice on a Windows laptop (Intel Core Ultra 9 275HX) on 2026-12-11, in Docker limited to 4 CPUs
+(`bench-results/2026-12-11-laptop.txt`): `render_block()` p50 0.18 to 0.19 ms for 5 slots, 0.44 to 0.45 ms for
+20 and 0.83 to 0.86 ms for 50; full page p50 24.7 and 29.8 ms with the block, 24.2 and 30.2 ms without it. The
+difference between the two pages is smaller than the difference between the two runs.
 
 ## Publishing on wordpress.org
 
