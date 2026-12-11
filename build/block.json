@@ -1,0 +1,95 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "stream-schedule/schedule",
+  "version": "1.0.0",
+  "title": "Stream Schedule",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "A streamer's weekly schedule with a live-now badge, a countdown to the next stream, and times in the viewer's time zone.",
+  "keywords": [
+    "twitch",
+    "youtube",
+    "stream",
+    "schedule",
+    "live"
+  ],
+  "textdomain": "stream-schedule",
+  "attributes": {
+    "channelName": {
+      "type": "string",
+      "default": ""
+    },
+    "channelUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "timeZone": {
+      "type": "string",
+      "default": ""
+    },
+    "showViewerTime": {
+      "type": "boolean",
+      "default": true
+    },
+    "slots": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "example": {
+    "attributes": {
+      "channelName": "Example Channel",
+      "timeZone": "America/Santiago",
+      "slots": [
+        {
+          "day": 1,
+          "start": "21:00",
+          "end": "23:30",
+          "title": "Ranked climb",
+          "category": "Mobile Legends"
+        },
+        {
+          "day": 3,
+          "start": "20:00",
+          "end": "22:00",
+          "title": "Building a game live",
+          "category": "Software"
+        },
+        {
+          "day": 6,
+          "start": "22:00",
+          "end": "02:00",
+          "title": "Late night co-op",
+          "category": "Games"
+        }
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "typography": {
+      "fontSize": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

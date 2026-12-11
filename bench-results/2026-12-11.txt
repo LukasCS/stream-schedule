@@ -1,0 +1,10 @@
+scripts/bench.sh 300 on the local WordPress 7.2 (SQLite), PHP 8.3.6 built-in server with -d opcache.enable_cli=1.
+Machine: 4 vCPU Intel Xeon 2.10 GHz, 16 GB RAM.
+
+== render_block() in PHP, 2000 renders each
+ 5 slots: p50 0.245 ms  p99 0.323 ms
+20 slots: p50 0.496 ms  p99 0.607 ms
+50 slots: p50 0.952 ms  p99 1.132 ms
+== full page over HTTP, 300 requests each, one at a time
+page with the block (20 slots)  p50 37.0 ms  p95 41.3 ms  p99 43.2 ms
+page without the block          p50 36.1 ms  p95 39.7 ms  p99 44.0 ms

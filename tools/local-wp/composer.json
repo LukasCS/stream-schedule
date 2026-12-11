@@ -1,0 +1,10 @@
+{
+  "require": {
+    "johnpbloch/wordpress-core": "7.2.0",
+    "wp-cli/wp-cli-bundle": "^2.12",
+    "aaemnnosttv/wp-sqlite-db": "dev-master"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": { "allow-plugins": false }
+}

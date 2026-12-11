@@ -1,0 +1,6 @@
+/vendor/
+/node_modules/
+/.local-wp/
+/.phpunit.cache/
+.phpunit.result.cache
+/stream-schedule.zip

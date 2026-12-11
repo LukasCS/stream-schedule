@@ -1,0 +1,74 @@
+.wp-block-stream-schedule-schedule {
+	border: 1px solid currentcolor;
+	border-radius: 10px;
+	padding: 1rem 1.25rem;
+
+	.ss-channel {
+		font-weight: 700;
+		font-size: 1.2em;
+		margin: 0 0 0.4rem;
+	}
+
+	.ss-status {
+		margin: 0 0 0.8rem;
+		font-weight: 600;
+
+		&.is-live::before {
+			content: "";
+			display: inline-block;
+			width: 0.6em;
+			height: 0.6em;
+			margin-right: 0.4em;
+			border-radius: 50%;
+			background: #e91916;
+		}
+	}
+
+	.ss-week,
+	.ss-slots {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ss-day {
+		display: grid;
+		grid-template-columns: 7.5em 1fr;
+		gap: 0.5rem;
+		padding: 0.4rem 0;
+		border-top: 1px solid rgba(127, 127, 127, 0.3);
+	}
+
+	.ss-day-name {
+		font-weight: 600;
+	}
+
+	.ss-slot {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 0.8rem;
+		margin-bottom: 0.2rem;
+	}
+
+	.ss-time {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ss-category,
+	.ss-viewer-time,
+	.ss-zone {
+		opacity: 0.75;
+		font-size: 0.9em;
+	}
+
+	.ss-zone {
+		margin: 0.6rem 0 0;
+	}
+
+	@media (max-width: 480px) {
+
+		.ss-day {
+			grid-template-columns: 1fr;
+		}
+	}
+}

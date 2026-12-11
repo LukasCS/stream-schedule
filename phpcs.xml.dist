@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="Stream Schedule">
+	<file>stream-schedule.php</file>
+	<file>includes</file>
+	<file>src/render.php</file>
+	<arg name="extensions" value="php"/>
+	<arg value="s"/>
+	<rule ref="WordPress">
+		<!-- The class file is named after WordPress's class-*.php rule; the
+		     namespace makes the long prefix rule unnecessary here. -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties><property name="text_domain" type="array"><element value="stream-schedule"/></property></properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties><property name="prefixes" type="array"><element value="stream_schedule"/><element value="Stream_Schedule"/></property></properties>
+	</rule>
+</ruleset>
