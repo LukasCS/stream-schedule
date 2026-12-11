@@ -32,7 +32,9 @@ LIVE = "stream-schedule-see-it-run"
 CACHES = ["-v", "stream-schedule-composer:/composer", "-v", "stream-schedule-npm:/npm"]
 PORT = 13076
 COPY = ("mkdir /w && cd /src && tar --exclude=./vendor --exclude=./node_modules --exclude=./.local-wp -cf - . | tar --no-same-owner -xf - -C /w"
-        " && cd /w && git init -q && git add -A >/dev/null 2>&1 && git -c user.name=c -c user.email=c@c commit -qm copy >/dev/null 2>&1")
+        # scripts/check.sh compares build/ with git, so the copy is a repository; --allow-empty because a clean
+        # checkout (as on CI) has nothing new to commit.
+        " && cd /w && git init -q && git add -A >/dev/null 2>&1 && git -c user.name=c -c user.email=c@c commit -q --allow-empty -m copy >/dev/null 2>&1")
 PASSWORD = "admin-pass-123"  # the throwaway local WordPress login written in README.md and scripts/local-wp.sh
 results = []
 
