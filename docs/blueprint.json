@@ -1,0 +1,23 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Stream Schedule demo",
+		"description": "WordPress with the Stream Schedule plugin and a page that uses its block, all in the browser.",
+		"author": "LukasCS"
+	},
+	"landingPage": "/?pagename=stream-schedule-demo",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": false },
+	"steps": [
+		{ "step": "login", "username": "admin" },
+		{
+			"step": "installPlugin",
+			"pluginData": { "resource": "url", "url": "https://lukascs.github.io/stream-schedule/stream-schedule.zip" },
+			"options": { "activate": true }
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; $now = new DateTimeImmutable('now', new DateTimeZone('America/Santiago')); $from = $now->modify('-1 hour'); $to = $now->modify('+1 hour'); $next = ((int) $from->format('N')) % 7 + 1; $attrs = array('channelName' => 'Demo Channel', 'channelUrl' => 'https://www.twitch.tv/', 'timeZone' => 'America/Santiago', 'showViewerTime' => true, 'slots' => array(array('day' => (int) $from->format('N'), 'start' => $from->format('H:i'), 'end' => $to->format('H:i'), 'title' => 'On air while you read this', 'category' => 'Demo'), array('day' => $next, 'start' => '21:00', 'end' => '23:30', 'title' => 'Ranked climb', 'category' => 'Mobile Legends'), array('day' => 3, 'start' => '20:00', 'end' => '22:00', 'title' => 'Building a game live', 'category' => 'Software'), array('day' => 6, 'start' => '22:00', 'end' => '02:00', 'title' => 'Late night co-op (past midnight)', 'category' => 'Games'))); wp_insert_post(array('post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'stream-schedule-demo', 'post_title' => 'Stream Schedule demo', 'post_content' => '<!-- wp:paragraph --><p>This page was made when this WordPress started in your browser. Its first stream starts one hour before now (Santiago time) and ends one hour after, so it is live. Open the editor with the link above the frame to change the block.</p><!-- /wp:paragraph --><!-- wp:stream-schedule/schedule ' . wp_json_encode($attrs) . ' /-->'));"
+		}
+	]
+}

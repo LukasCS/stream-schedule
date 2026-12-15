@@ -1,5 +1,8 @@
 # Stream Schedule
 
+**See it: https://lukascs.github.io/stream-schedule/** (a whole WordPress runs in your browser tab with WordPress
+Playground, installs this plugin from the page's zip and shows a page with the block: no server.)
+
 A WordPress block plugin that shows a streamer's weekly schedule:
 
 - a "Live now" line while a stream is on, or the next stream and a countdown

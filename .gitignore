@@ -5,3 +5,4 @@
 .phpunit.result.cache
 /stream-schedule.zip
 __pycache__/
+/docs/stream-schedule.zip

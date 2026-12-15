@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Schedule: the WordPress block, running in your browser</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin:0; background:#f6f7f7; color:#1e1e1e; font:15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 18px; }
+  h1 { margin:0 0 4px; font-size:1.6rem; }
+  h2 { font-size:1.1rem; margin:22px 0 8px; }
+  p { margin:6px 0; }
+  .lead { color:#50575e; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  iframe { width:100%; height: 760px; border:1px solid #c3c4c7; border-radius: 6px; background:#fff; }
+  .links a { margin-right: 14px; }
+  img { max-width: 100%; border: 1px solid #c3c4c7; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stream Schedule</h1>
+  <p class="lead">A WordPress block plugin that shows a streamer's weekly schedule, with a "Live now" line, a countdown, and
+    every time also in the viewer's own time zone. The frame below is a whole WordPress (latest release, PHP 8.3)
+    running inside your browser tab with <a href="https://wordpress.org/playground/">WordPress Playground</a>
+    (WordPress and PHP compiled to WebAssembly). It installs this repository's plugin from
+    <a href="stream-schedule.zip">stream-schedule.zip</a> and makes a page with the block, using
+    <a href="blueprint.json">blueprint.json</a>. Nothing runs on a server of ours; it takes 10 to 30 seconds to start.
+    <a href="https://github.com/LukasCS/stream-schedule">Source code</a>.</p>
+  <p class="links">
+    <a id="editor" href="#" target="_blank" rel="noopener">Open the block editor in a new tab</a>
+    <a id="fresh" href="#" target="_blank" rel="noopener">Open the demo page in a new tab</a>
+  </p>
+  <iframe id="wp" title="WordPress with the Stream Schedule block, running in this tab" loading="lazy"
+          allow="clipboard-read; clipboard-write"></iframe>
+
+  <h2>What to look at</h2>
+  <p>The first stream of the demo schedule starts one hour before the moment WordPress started in your tab (Santiago time)
+    and ends one hour after, so the block says <b>Live now</b>. The schedule is in <code>America/Santiago</code>; the second
+    time on each row is in your own time zone, which the 3 KB front-end script adds. "Late night co-op" runs from 22:00
+    to 02:00, past midnight. Sign-in is automatic (user <code>admin</code>), so the editor link opens the block editor.</p>
+
+  <h2>Pictures</h2>
+  <div class="two">
+    <img src="editor.png" alt="The Stream Schedule block in the WordPress block editor, with its sidebar settings.">
+    <img src="published-manila.png" alt="The published schedule seen from Manila: each time also in the viewer's zone.">
+  </div>
+  <p class="lead">Both pictures were taken in a real WordPress 7.2 on the laptop by <code>scripts/see_it_run.py</code> on 2026-12-11.</p>
+</main>
+<script>
+  const blueprint = new URL("blueprint.json", location.href).href;
+  const pg = (url) => "https://playground.wordpress.net/?blueprint-url=" + encodeURIComponent(blueprint) + (url ? "&url=" + encodeURIComponent(url) : "");
+  document.getElementById("wp").src = pg("");
+  document.getElementById("editor").href = pg("/wp-admin/edit.php?post_type=page");
+  document.getElementById("fresh").href = pg("");
+</script>
+</body>
+</html>
