@@ -1,7 +1,12 @@
 # Stream Schedule
 
 **See it: https://lukascs.github.io/stream-schedule/** (a whole WordPress runs in your browser tab with WordPress
-Playground, installs this plugin from the page's zip and shows a page with the block: no server.)
+Playground, installs this plugin from the page's zip and shows a page with the block: no server. 	ools/check_pages.py opens it
+as viewers in Manila and New York and in the block editor.)
+
+| The block on the page, live | The block editor, in the same tab |
+|---|---|
+| ![page](docs/playground-page.png) | ![editor](docs/playground-editor.png) |
 
 A WordPress block plugin that shows a streamer's weekly schedule:
 
